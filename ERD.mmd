@@ -1,0 +1,40 @@
+erDiagram
+    USERS {
+        bigint id PK
+        varchar name
+        varchar email
+        varchar password
+        enum role
+        timestamp email_verified_at
+        string remember_token
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    MAHASISWAS {
+        bigint id PK
+        varchar nim
+        varchar nama
+        enum jenis_kelamin
+        date tanggal_lahir
+        varchar tempat_lahir
+        varchar jurusan
+        year tahun_masuk
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    PERSONAL_ACCESS_TOKENS {
+        bigint id PK
+        bigint tokenable_id FK
+        varchar tokenable_type
+        varchar name
+        varchar token
+        text abilities
+        timestamp last_used_at
+        timestamp expires_at
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    USERS ||--o{ PERSONAL_ACCESS_TOKENS : "has many"

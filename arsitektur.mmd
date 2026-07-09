@@ -1,0 +1,46 @@
+graph TD
+    %% Client Layer
+    subgraph Client_Layer [CLIENT LAYER]
+        direction LR
+        Browser["🌐 Browser (Admin/Web)<br>Laravel Blade Views"]
+        Flutter["📱 Flutter App (Android)<br>Screens + ApiService"]
+    end
+
+    %% Backend Layer
+    subgraph Backend_Layer [BACKEND LAYER - Laravel 11]
+        direction TB
+        subgraph Web_Routes [Web Context]
+            WR["web.php"] --> AC["AuthController"]
+            WR --> MC["MahasiswaController"]
+            AC & MC --> MW_Web["Middleware: auth"]
+        end
+
+        subgraph API_Routes [API Context]
+            AR["api.php"] --> AAC["AuthApiController"]
+            AR --> MAC["MahasiswaApiController"]
+            AR --> PAC["ProfileApiController"]
+            AAC & MAC & PAC --> MW_API["Middleware: auth:sanctum"]
+        end
+    end
+
+    %% Database Layer
+    subgraph Database_Layer [DATABASE LAYER - MySQL]
+        DB[("📂 db-uas-ppb-c030324002")]
+        DB_Tables["• users<br>• mahasiswas<br>• personal_access_tokens<br>• sessions<br>• cache<br>• jobs"]
+        DB --- DB_Tables
+    end
+
+    %% Connections
+    Browser -->|HTTP Session Auth| WR
+    Flutter -->|HTTP Bearer Token| AR
+    MW_Web --> DB
+    MW_API --> DB
+
+    %% Styling
+    classDef client fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
+    classDef backend fill:#fff3e0,stroke:#ef6c00,stroke-width:2px;
+    classDef db fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    
+    class Browser,Flutter client;
+    class WR,AR,AC,MC,AAC,MAC,PAC,MW_Web,MW_API,Web_Routes,API_Routes backend;
+    class DB,DB_Tables db;
